@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Levantamiento Técnico</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --success-color: #27ae60;
+            --light-bg: #f8f9fa;
+            --dark-text: #2c3e50;
+            --light-text: #6c757d;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .main-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            margin: 2rem auto;
+            max-width: 1200px;
+            overflow: hidden;
+        }
+        
+        .header-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .main-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            font-weight: 300;
+            opacity: 0.9;
+            margin-bottom: 0;
+        }
+        
+        .modules-section {
+            padding: 4rem 2rem;
+            background: var(--light-bg);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            color: var(--dark-text);
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .section-title p {
+            color: var(--light-text);
+            font-size: 1.1rem;
+            margin: 0;
+        }
+        
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .module-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .module-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--secondary-color);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .module-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .module-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .module-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .module-card:nth-child(1) .module-icon {
+            background: linear-gradient(135deg, var(--success-color), #2ecc71);
+        }
+        
+        .module-card:nth-child(2) .module-icon {
+            background: linear-gradient(135deg, var(--secondary-color), #5dade2);
+        }
+        
+        .module-card:nth-child(3) .module-icon {
+            background: linear-gradient(135deg, var(--accent-color), #e67e22);
+        }
+        
+        .module-card:hover .module-icon {
+            transform: scale(1.1);
+        }
+        
+        .module-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--dark-text);
+            margin-bottom: 1rem;
+        }
+        
+        .module-description {
+            color: var(--light-text);
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+        
+        .module-btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .module-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .module-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            color: white;
+        }
+        
+        .module-btn:hover::before {
+            left: 100%;
+        }
+        
+        .footer-section {
+            background: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .footer-section p {
+            margin: 0;
+            opacity: 0.8;
+        }
+        
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2.5rem;
+            }
+            
+            .modules-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .module-card {
+                padding: 2rem;
+            }
+            
+            .main-container {
+                margin: 1rem;
+                border-radius: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="main-container">
+            <!-- Header Section -->
+            <div class="header-section">
+                <div class="header-content">
+                    <h1 class="main-title">
+                        <i class="fas fa-drafting-compass me-3"></i>
+                        Levantamiento Técnico
+                    </h1>
+                    <p class="subtitle">Sistema integral para documentación técnica profesional</p>
+                </div>
+            </div>
+            
+            <!-- Modules Section -->
+            <div class="modules-section">
+                <div class="section-title">
+                    <h2>Módulos Principales</h2>
+                    <p>Seleccione el módulo que desea utilizar para comenzar su trabajo</p>
+                </div>
+                
+                <div class="modules-grid">
+                    <!-- Módulo 1: Proyecto Nuevo -->
+                    <div class="module-card">
+                        <div class="module-icon">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                        <h3 class="module-title">Proyecto Nuevo</h3>
+                        <p class="module-description">
+                            Cree un nuevo proyecto de levantamiento técnico desde cero. 
+                            Configure los parámetros iniciales y defina las especificaciones del proyecto.
+                        </p>
+                        <a href="#" class="module-btn">
+                            <i class="fas fa-play me-2"></i>
+                            Iniciar Proyecto
+                        </a>
+                    </div>
+                    
+                    <!-- Módulo 2: Toma de Medidas -->
+                    <div class="module-card">
+                        <div class="module-icon">
+                            <i class="fas fa-ruler-combined"></i>
+                        </div>
+                        <h3 class="module-title">Toma de Medidas</h3>
+                        <p class="module-description">
+                            Registre mediciones precisas y datos técnicos del sitio. 
+                            Capture dimensiones, alturas y detalles arquitectónicos.
+                        </p>
+                        <a href="#" class="module-btn">
+                            <i class="fas fa-edit me-2"></i>
+                            Registrar Medidas
+                        </a>
+                    </div>
+                    
+                    <!-- Módulo 3: Toma de Fotografías -->
+                    <div class="module-card">
+                        <div class="module-icon">
+                            <i class="fas fa-camera"></i>
+                        </div>
+                        <h3 class="module-title">Toma de Fotografías</h3>
+                        <p class="module-description">
+                            Capture imágenes técnicas del proyecto. 
+                            Documente visualmente cada detalle importante del levantamiento.
+                        </p>
+                        <a href="#" class="module-btn">
+                            <i class="fas fa-camera-retro me-2"></i>
+                            Capturar Fotos
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Footer Section -->
+            <div class="footer-section">
+                <p>&copy; 2025 Sistema de Levantamiento Técnico. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
